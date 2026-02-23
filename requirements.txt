@@ -1,0 +1,16 @@
+flask
+flask-bootstrap
+flask-wtf
+wtforms
+sqlalchemy
+flask-login
+werkzeug
+Flask-SQLAlchemy
+bootstrap-flask
+flask_bcrypt
+scikit-learn
+pandas
+matplotlib
+numpy
+plotly
+seaborn

@@ -1,0 +1,35 @@
+import flask
+from flask import Flask, jsonify, request, redirect, url_for, flash
+from flask_bootstrap import Bootstrap5
+from flask_wtf import FlaskForm
+from wtforms import StringField, SubmitField
+from wtforms.validators import DataRequired
+from werkzeug.security import generate_password_hash
+from werkzeug.security import check_password_hash
+from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy.orm import DeclarativeBase
+from flask_bcrypt import Bcrypt
+import secrets
+from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
+from pathlib import Path
+import json
+
+# Flask application setup
+app = Flask(__name__)
+app.config['SECRET_KEY'] = secrets.token_bytes(16)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///data.db'
+db = SQLAlchemy(app)
+bcrypt = Bcrypt(app)
+Bootstrap5(app)
+login_manager = LoginManager()
+login_manager.init_app(app)
+
+class Base(DeclarativeBase):
+    pass
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///person_relations.db'
+db = SQLAlchemy(model_class=Base)
+db.init_app(app)
+
+
+with app.app_context():
+    db.create_all()
